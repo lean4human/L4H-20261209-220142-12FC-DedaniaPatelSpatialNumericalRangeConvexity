@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-220142-12FC-DedaniaPatelSpatialNumericalRangeConvexity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a complex normed algebra and let $A^*$ be its continuous complex-linear dual with the operator norm. For $a\\in A$, define the spatial numerical range by\n\n$$\nV_A(a)=\\{\\varphi(ax)\\mid x\\in A,\\ \\|x\\|=1,\\ \n\\varphi\\in A^*,\\ \\|\\varphi\\|=1,\\ \\varphi(x)=1\\}.\n$$\n\nIs $V_A(a)$ convex in the real vector space underlying $\\mathbb{C}$ for every such $A$ and every $a\\in A$?",
+          "title": "Convexity of the Spatial Numerical Range in Non-Unital Normed Algebras (Dedania–Patel)",
+          "value": "Theorem 2.1(2) proves convexity of the values obtained at each fixed unit vector. The question asks whether their union over the whole unit sphere is convex."
+        },
+        "zh": {
+          "statement": "设 $A$ 为复赋范代数，$A^*$ 为配备算子范数的连续复线性对偶。对 $a\\in A$，定义空间数值域\n\n$$\nV_A(a)=\\{\\varphi(ax)\\mid x\\in A,\\ \\|x\\|=1,\\ \n\\varphi\\in A^*,\\ \\|\\varphi\\|=1,\\ \\varphi(x)=1\\}.\n$$\n\n将 $\\mathbb{C}$ 视为实向量空间。对任意这样的 $A$ 及任意 $a\\in A$，$V_A(a)$ 是否都是凸集？",
+          "title": "非幺赋范代数的空间数值域凸性（Dedania–Patel）",
+          "value": "原文定理 2.1(2) 证明每个固定单位向量对应的取值集合是凸集。本题询问这些集合在整个单位球面上的并集是否为凸集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "H. V. Dedania",
+          "A. B. Patel"
+        ],
+        "locator": "§1, printed p. 2 and PDF p. 2, the paragraph defining the spatial numerical range. “It is still open problem wether V_A(a) is always convex?”",
+        "path": "README.md",
+        "prior_credit": "H. V. Dedania and A. B. Patel record the question in the cited preprint. The TrureTuring project formalizes a counterexample in SpatialNumericalRangeNonconvex.result.",
+        "revision": "d3cd8900d3da93b8b40c508118318ceda5a17c05",
+        "sha256": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4"
+      },
+      "state": "preparing",
+      "target_digest": "a178aaad1cd12c45bc6f7a6b5ea30ac4c081a872af3ec0398b042c8eb20502d9"
+    }
+  }
 }
