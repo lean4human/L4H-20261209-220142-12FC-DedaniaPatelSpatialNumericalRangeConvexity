@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source explicitly permits non-unital and incomplete normed algebras. The Lean target has no unit or completeness class. The norm-one vector and norm-one norming functional conditions are retained, including phi x equal to one.",
+      "clause": "spatial-range-convexity-question",
+      "conclusion": "The source asks whether the full spatial numerical range is convex in the real vector space underlying C. The target is Convex ℝ of the same set, and Solution.lean supplies the negated universal claim.",
+      "definitions": "The source formula has x in A with norm one, phi in the continuous complex-linear dual with norm one and phi x equal to one, and value phi(ax). The Lean set comprehension has exactly these conjuncts and value.",
+      "dependencies": "The target imports the required Mathlib normed, operator, convexity, and complex modules. The solution imports the target and the fixed TrureTuring module, whose result declaration is the recorded refutation.",
+      "hypotheses": "Associativity, complex bilinearity, and submultiplicative norm are represented by the fixed normed-ring and scalar-compatibility structures. No unit or completeness assumption was introduced.",
+      "nonvacuity": "The pinned theorem constructs e, x1, x2, phi0, and phi1, proves z1 and z2 are range points, and excludes their midpoint before applying the convexity midpoint condition.",
+      "quantifiers": "The source says every such complex normed algebra A and every element a in A. The Lean target universally quantifies A and a, with the same admissible structure classes, and the refutation applies one concrete A and e.",
+      "scope_and_credit": "Dedania and Patel receive source-question credit at arXiv:2306.16172v1 §1 p.2. The TrureTuring commit 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 receives prior-solution credit for the formal counterexample only.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e371790fd07681757082f43a1d7d6f127b600a87734ecb15bed6fa06e200f6e4",
+  "repository": "lean4human/L4H-20261209-220142-12FC-DedaniaPatelSpatialNumericalRangeConvexity",
+  "reviewer_operation": "site-review-6-dusvQJn9erWlQQdLyHLFg0YfC--R5ZaXbTLPB43Cg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and arXiv text were checked for the complete displayed definition and the following convexity question. The paper review found this as the only independent open question in the cited introduction. The fixed-vector convexity theorem and later unitization statements concern related restricted sets and do not replace the union-over-all-unit-vectors question.",
+  "source_digest": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4",
+  "target_id": "proposition"
+}
