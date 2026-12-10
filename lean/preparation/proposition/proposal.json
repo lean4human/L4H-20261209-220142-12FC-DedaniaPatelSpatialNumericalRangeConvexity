@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a complex normed algebra and let $A^*$ be its continuous complex-linear dual with the operator norm. For $a\\in A$, define the spatial numerical range by\n\n$$\nV_A(a)=\\{\\varphi(ax)\\mid x\\in A,\\ \\|x\\|=1,\\ \n\\varphi\\in A^*,\\ \\|\\varphi\\|=1,\\ \\varphi(x)=1\\}.\n$$\n\nIs $V_A(a)$ convex in the real vector space underlying $\\mathbb{C}$ for every such $A$ and every $a\\in A$?",
+      "id": "spatial-range-convexity-question",
+      "lean_fragment": "def dedaniaPatelSpatialNumericalRange {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℂ A]\n    [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (a : A) : Set ℂ :=\n  {z | ∃ x : A, ‖x‖ = 1 ∧ ∃ φ : A →L[ℂ] ℂ, ‖φ‖ = 1 ∧ φ x = 1 ∧ φ (a * x) = z}\n\n/-- Dedania–Patel's convexity question in arXiv:2306.16172v1, §1, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [NonUnitalNormedRing A] [NormedSpace ℂ A]\n    [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (a : A),\n    Convex ℝ (dedaniaPatelSpatialNumericalRange a)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d3cd8900d3da93b8b40c508118318ceda5a17c05",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the same norm-one vector and continuous complex-linear functional conditions and asks for real convexity for every admissible algebra and element. This clause is bound to the exact frozen target definitions.",
+      "credit": "H. V. Dedania and A. B. Patel are credited for the 2023 preprint question. The later TrureTuring theorem is credited only as a pinned prior formalized refutation.",
+      "motivation": "The cited preprint defines the spatial numerical range as a union over all unit vectors and asks whether that union is convex. The frozen statement preserves this open-question scope, including incomplete and non-unital algebras.",
+      "statement": "Let $A$ be a complex normed algebra and let $A^*$ be its continuous complex-linear dual with the operator norm. For $a\\in A$, define the spatial numerical range by\n\n$$\nV_A(a)=\\{\\varphi(ax)\\mid x\\in A,\\ \\|x\\|=1,\\ \n\\varphi\\in A^*,\\ \\|\\varphi\\|=1,\\ \\varphi(x)=1\\}.\n$$\n\nIs $V_A(a)$ convex in the real vector space underlying $\\mathbb{C}$ for every such $A$ and every $a\\in A$?",
+      "title": "Convexity of the Spatial Numerical Range in Non-Unital Normed Algebras (Dedania–Patel)"
+    },
+    "zh": {
+      "contribution": "Lean 目标保留了单位向量、连续复线性范数一泛函及其实凸性条件，并对每个符合条件的代数和元素提出全称断言。本条绑定冻结目标中的精确定义。",
+      "credit": "2023 年预印本中的问题归于 H. V. Dedania 与 A. B. Patel。后来的 TrureTuring 定理仅作为固定提交中的既有形式化否证予以归属。",
+      "motivation": "所引预印本把空间数值域定义为遍历所有单位向量所得集合的并，并询问该并集是否凸。冻结题面保留了这一开放问题的范围，包括不完备和无单位元的代数。",
+      "statement": "设 $A$ 为复赋范代数，$A^*$ 为配备算子范数的连续复线性对偶。对 $a\\in A$，定义空间数值域\n\n$$\nV_A(a)=\\{\\varphi(ax)\\mid x\\in A,\\ \\|x\\|=1,\\ \n\\varphi\\in A^*,\\ \\|\\varphi\\|=1,\\ \\varphi(x)=1\\}.\n$$\n\n将 $\\mathbb{C}$ 视为实向量空间。对任意这样的 $A$ 及任意 $a\\in A$，$V_A(a)$ 是否都是凸集？",
+      "title": "非幺赋范代数的空间数值域凸性（Dedania–Patel）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-220142-12FC-DedaniaPatelSpatialNumericalRangeConvexity",
+  "review_scope": {
+    "boundary_cases": "The wording allows a unital algebra as a special case while requiring no unit. It also allows incomplete norms. The target has no hidden completeness or unitality premise and retains the norm-one and phi x equals one boundary conditions.",
+    "correspondence": {
+      "conclusion": "The target concludes real convexity of the spatial numerical range for every admissible A and a. The supplied solution proves the negation in the same direction.",
+      "correspondence": "The target and the upstream claim have definitionally identical range and universal convexity clauses, so the fixed result has the requested target after unfolding names.",
+      "definitions": "The set comprehension uses a unit vector x, a continuous complex-linear functional phi of norm one, phi x equal to one, and the value phi of a times x, exactly as in the frozen formula.",
+      "hypotheses": "The Lean typeclasses provide an associative normed ring with complex normed-space structure and the two scalar compatibility instances required by the fixed upstream claim.",
+      "reviewer": "site-review-6-dusvQJn9erWlQQdLyHLFg0YfC--R5ZaXbTLPB43Cg",
+      "scope": "The source permits non-unital and incomplete algebras. The target does not assume a unit or completeness, and its concrete upstream counterexample is within the quantified universe.",
+      "source_statement": "The frozen question asks whether V_A(a) is convex for every complex normed algebra A and every a in A, after defining V_A(a) by norming pairs."
+    },
+    "dependencies": "Target.lean imports only the listed Mathlib normed-ring, operator, convexity, and complex modules. Solution.lean imports Target and the pinned TrureTuring module at the recorded revision.",
+    "domains": "A is a complex normed algebra, the functional is the continuous complex-linear dual, and Convex ℝ correctly treats ℂ as its underlying real vector space.",
+    "nonvacuity": "The fixed upstream result supplies a concrete carrier, element e, two points z1 and z2 in the range, and an excluded midpoint, so the negation is witnessed rather than vacuous.",
+    "preparer": "site-publication-d3cd8900d3da93b8b40c508118318ceda5a17c05",
+    "reviewer": "site-review-6-dusvQJn9erWlQQdLyHLFg0YfC--R5ZaXbTLPB43Cg",
+    "source_sha256": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4",
+    "target_digest": "a178aaad1cd12c45bc6f7a6b5ea30ac4c081a872af3ec0398b042c8eb20502d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "H. V. Dedania",
+      "A. B. Patel"
+    ],
+    "locator": "§1, printed p. 2 and PDF p. 2, the paragraph defining the spatial numerical range. “It is still open problem wether V_A(a) is always convex?”",
+    "path": "README.md",
+    "prior_credit": "H. V. Dedania and A. B. Patel record the question in the cited preprint. The TrureTuring project formalizes a counterexample in SpatialNumericalRangeNonconvex.result.",
+    "revision": "d3cd8900d3da93b8b40c508118318ceda5a17c05",
+    "sha256": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4"
+  },
+  "source_digest": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4",
+  "sources": {
+    "README.md": {
+      "sha256": "ec855c4465c8a678f6a8f7e6635105625c9dc9408d614e06853c357a747916e4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Ring.Basic\nimport Mathlib.Analysis.Normed.Operator.Basic\nimport Mathlib.Analysis.Convex.Basic\nimport Mathlib.Analysis.Complex.Basic\n\n/-- The values of norm-one functionals on `a * x` for unit vectors `x`\non which the functional takes the value `1`. -/\ndef dedaniaPatelSpatialNumericalRange {A : Type*} [NonUnitalNormedRing A] [NormedSpace ℂ A]\n    [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (a : A) : Set ℂ :=\n  {z | ∃ x : A, ‖x‖ = 1 ∧ ∃ φ : A →L[ℂ] ℂ, ‖φ‖ = 1 ∧ φ x = 1 ∧ φ (a * x) = z}\n\n/-- Dedania–Patel's convexity question in arXiv:2306.16172v1, §1, p. 2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [NonUnitalNormedRing A] [NormedSpace ℂ A]\n    [IsScalarTower ℂ A A] [SMulCommClass ℂ A A] (a : A),\n    Convex ℝ (dedaniaPatelSpatialNumericalRange a)\n",
+    "state": "preparing",
+    "target_digest": "a178aaad1cd12c45bc6f7a6b5ea30ac4c081a872af3ec0398b042c8eb20502d9"
+  },
+  "target_id": "proposition"
+}
